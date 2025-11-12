@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>For You — Lily</title>
+<style>
+  :root{
+    --bg-start:#fff8fb;
+    --bg-end:#eef7ff;
+    --accent:#ff7aa6;
+    --muted:#444;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:linear-gradient(180deg,var(--bg-start),var(--bg-end));
+    padding:20px;
+  }
+
+  .card{
+    width:min(520px,95vw);
+    background:var(--card);
+    border-radius:14px;
+    box-shadow:0 18px 40px rgba(20,20,40,0.08);
+    padding:22px;
+    text-align:center;
+  }
+
+  .flower-wrap{display:flex;justify-content:center;margin-bottom:12px}
+  /* responsive svg sizing */
+  .lily-svg{width:44vw;max-width:220px;height:auto;display:block}
+
+  h1{margin:6px 0 8px 0;font-size:20px;color:var(--accent);font-weight:700}
+  p{margin:8px 0;color:var(--muted);line-height:1.5;font-size:15px}
+
+  .btns{margin-top:14px;display:flex;gap:10px;justify-content:center}
+  button{
+    padding:10px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer;
+    box-shadow:0 8px 20px rgba(20,20,40,0.06);
+  }
+  .btn-1{background:linear-gradient(90deg,#ff8cb3,#ff6ea6);color:white}
+  .btn-2{background:linear-gradient(90deg,#8fbfff,#7aa8ff);color:#03243d}
+
+  .toast{position:fixed;left:50%;top:10%;transform:translateX(-50%);background:white;padding:12px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(20,20,40,.12);max-width:90%;text-align:center;font-size:15px}
+</style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="A small note with a lily for you">
+    <div class="flower-wrap" aria-hidden="true">
+      <!-- Realistic stylized lily SVG (no emojis) -->
+      <svg class="lily-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized lily flower">
+        <defs>
+          <linearGradient id="petalGrad1" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#fff7fb"/>
+            <stop offset="1" stop-color="#ffd9e9"/>
+          </linearGradient>
+          <linearGradient id="petalGrad2" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#ffe7f2"/>
+            <stop offset="1" stop-color="#ffb3d3"/>
+          </linearGradient>
+          <linearGradient id="innerGrad" x1="0" x2="1">
+            <stop offset="0" stop-color="#ffd9a8"/>
+            <stop offset="1" stop-color="#ffb36a"/>
+          </linearGradient>
+          <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="6" stdDeviation="10" flood-opacity="0.12"/>
+          </filter>
+        </defs>
+
+        <!-- center background shadow -->
+        <g transform="translate(120,120)">
+          <ellipse cx="0" cy="10" rx="56" ry="18" fill="rgba(0,0,0,0.06)"/>
+        </g>
+
+        <!-- petals (arranged around center) -->
+        <g transform="translate(120,120)" filter="url(#softShadow)">
+          <!-- right petal -->
+          <path d="M18,-10 C70,-40 90,-4 62,36 C40,68 12,66 -6,36 C-24,6 -6,-16 18,-10 Z"
+                fill="url(#petalGrad2)" stroke="#f6b7d1" stroke-width="0.7" />
+          <!-- left petal -->
+          <path d="M-18,-10 C-70,-40 -90,-4 -62,36 C-40,68 -12,66 6,36 C24,6 6,-16 -18,-10 Z"
+                fill="url(#petalGrad2)" stroke="#f6b7d1" stroke-width="0.7" />
+          <!-- top petal -->
+          <path d="M0,-48 C36,-78 72,-58 56,-18 C46,8 20,20 0,6 C-20,20 -46,8 -56,-18 C-72,-58 -36,-78 0,-48 Z"
+                fill="url(#petalGrad1)" stroke="#f9d6ea" stroke-width="0.7" transform="translate(0,-6)"/>
+          <!-- inner small petals -->
+          <path d="M8,-8 C36,-24 48,-8 36,10 C24,28 10,28 2,14 C-6,2 0,-2 8,-8 Z"
+                fill="url(#petalGrad1)" stroke="#f4c9e0" stroke-width="0.6" transform="rotate(-20) translate(6,2)"/>
+          <path d="M-8,-8 C-36,-24 -48,-8 -36,10 C-24,28 -10,28 -2,14 C6,2 0,-2 -8,-8 Z"
+                fill="url(#petalGrad1)" stroke="#f4c9e0" stroke-width="0.6" transform="rotate(20) translate(-6,2)"/>
+
+          <!-- pistil / stamen -->
+          <g transform="translate(0,4)">
+            <ellipse rx="8" ry="18" fill="url(#innerGrad)" />
+            <rect x="-1.5" y="-24" width="3" height="24" rx="1.5" fill="#ffca73" transform="rotate(-8) translate(6,-2)"/>
+            <rect x="-1.5" y="-24" width="3" height="24" rx="1.5" fill="#ffca73" transform="rotate(8) translate(-6,-2)"/>
+            <!-- small pollen tips -->
+            <circle cx="6" cy="-24" r="3.2" fill="#b86b2f"/>
+            <circle cx="-6" cy="-24" r="3.2" fill="#b86b2f"/>
+          </g>
+
+          <!-- subtle veins on petals -->
+          <path d="M18,-8 C34,-24 50,-16 44,8" stroke="#ffd6ea" stroke-width="0.8" fill="none" opacity="0.9" />
+          <path d="M-18,-8 C-34,-24 -50,-16 -44,8" stroke="#ffd6ea" stroke-width="0.8" fill="none" opacity="0.9" />
+          <path d="M6,-36 C12,-44 28,-40 22,-20" stroke="#ffebf4" stroke-width="0.7" fill="none" opacity="0.9" />
+          <path d="M-6,-36 C-12,-44 -28,-40 -22,-20" stroke="#ffebf4" stroke-width="0.7" fill="none" opacity="0.9" />
+        </g>
+      </svg>
+    </div>
+
+    <h1>For you, my lily</h1>
+
+    <p>Hey — just a small note to remind you how beautiful and strong you are. Your kindness, the way you smile, and your quiet courage make you special.</p>
+
+    <p>If some days feel heavy or slow, remember that small steps matter. Every healthy choice, every moment you choose yourself, is progress. I believe in you.</p>
+
+    <div class="btns" role="group" aria-label="Actions">
+      <button class="btn-1" id="appreciateBtn">Read appreciation</button>
+      <button class="btn-2" id="motivateBtn">A little motivation</button>
+    </div>
+  </div>
+
+<script>
+  function showToast(text){
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerText = text;
+    document.body.appendChild(t);
+    setTimeout(()=> t.remove(), 4200);
+  }
+
+  document.getElementById('appreciateBtn').addEventListener('click', ()=>{
+    showToast('You are beautiful. Your smile brightens things, and your presence matters.');
+  });
+
+  document.getElementById('motivateBtn').addEventListener('click', ()=>{
+    showToast('Small steps are real progress. Be kind to yourself and keep going.');
+  });
+</script>
+</body>
+</html>
